@@ -1,0 +1,48 @@
+{
+  "status": "ILLUSTRATIVE_EXPLORATORY_NOT_CLINICALLY_CALIBRATED",
+  "notes": "These are predeclared analysis examples, NOT historical Benchmark A pass cutoffs, validated clinical ranges or true binding-affinity criteria. For manuscript main analysis replace with independently sourced frozen cutoffs and document their provenance. All three scenarios are displayed to prevent post-hoc choice of the winner.",
+  "scenarios": [
+    {
+      "name": "moderate",
+      "dev": {
+        "developability_penalty": {"op": "<=", "value": 2.0},
+        "thera_dev4_penalty": {"op": "<=", "value": 0.60}
+      },
+      "interface": {
+        "contact_f1": {"op": ">=", "value": 0.50},
+        "native_epitope_f1": {"op": ">=", "value": 0.80}
+      },
+      "skempi": {
+        "skempi_pred_ddg_kcal_mol": {"op": "<=", "value": 1.50}
+      }
+    },
+    {
+      "name": "lenient",
+      "dev": {
+        "developability_penalty": {"op": "<=", "value": 2.50},
+        "thera_dev4_penalty": {"op": "<=", "value": 0.80}
+      },
+      "interface": {
+        "contact_f1": {"op": ">=", "value": 0.40},
+        "native_epitope_f1": {"op": ">=", "value": 0.70}
+      },
+      "skempi": {
+        "skempi_pred_ddg_kcal_mol": {"op": "<=", "value": 2.0}
+      }
+    },
+    {
+      "name": "strict",
+      "dev": {
+        "developability_penalty": {"op": "<=", "value": 1.50},
+        "thera_dev4_penalty": {"op": "<=", "value": 0.40}
+      },
+      "interface": {
+        "contact_f1": {"op": ">=", "value": 0.60},
+        "native_epitope_f1": {"op": ">=", "value": 0.90}
+      },
+      "skempi": {
+        "skempi_pred_ddg_kcal_mol": {"op": "<=", "value": 1.0}
+      }
+    }
+  ]
+}

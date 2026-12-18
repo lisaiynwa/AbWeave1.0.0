@@ -1,0 +1,3 @@
+# License decision required before public distribution
+
+No new license is granted by this candidate. The authors and relevant rights holders must approve a license for the original AbWeave code, separately from checkpoint and dataset redistribution. MIT or BSD-3-Clause may be suitable for original code if permitted by institutional policy and third-party dependencies; neither is assigned here. Do not apply the software license to SAbDab2, OAS, Thera-SAbDab, ESM-2, external model outputs, or other third-party material without checking the corresponding terms. Record authorship, copyright holder, year, license text, attribution, and the approved scope before replacing this file with LICENSE and completing CITATION.cff.

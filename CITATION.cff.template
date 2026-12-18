@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use AbWeave, please cite the accompanying paper and software archive."
+title: "AbWeave: Antibody Sequence–Structure Weaving for Interface-Aware Design"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: "REPLACE_WITH_APPROVED_FAMILY_NAME"
+    given-names: "REPLACE_WITH_APPROVED_GIVEN_NAME"
+# Add all approved software authors; add repository-code, date-released and doi only after assignment.

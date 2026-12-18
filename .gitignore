@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.log
+archive/
+results/
+review/
+.conda/
+
+*.bak
+*.log
+.env
+__pycache__/
+archive/
+results/

@@ -1,0 +1,41 @@
+{
+  "status": "PASS_PREPARE_CHECKS",
+  "sample_id": "custom_10op",
+  "graph_sha256": "2b15c0bb26199292125550a7804e5cd4cd3eec316a1a9f3891fa4d8f7e688eb4",
+  "source_sha256": "88dcd447391551230ffc7411ac5ecc79b5812249e23109172e3fa425a6e8ccc4",
+  "conversion": {
+    "source_format": "mmCIF",
+    "author_chain_ids": true,
+    "author_residue_ids": true,
+    "selected_chains": [
+      "M",
+      "N",
+      "B",
+      "F"
+    ],
+    "source_model_count": 1,
+    "selected_atom_count": 3673,
+    "converted_atom_count": 3673,
+    "max_atom_coordinate_delta_A": 0.0,
+    "atom_identity_roundtrip": "PASS"
+  },
+  "author_to_normalized_chain": {
+    "M": "H",
+    "N": "L",
+    "B": "A",
+    "F": "B"
+  },
+  "n_nodes": 478,
+  "n_design": 55,
+  "n_epitope": 16,
+  "epitope_source": "template_all_antibody_5A",
+  "source_scripts": {
+    "prepare_custom_pdb_manifest_v1.py": "ab78107a4b50985132d4fc14d090c2dabb224bcf35a7cfaa69407cf74aa64ac7",
+    "build_sabdab2_numbering_and_regions_inference.py": "edf2fa683573a92c0da4da28993f892cf1fcbed8e0d8fcb81880f6b0160e76f5",
+    "build_graph_metadata_precomputed_v3_inference.py": "2c7f28052cd845d3b8bb35ed3d099ced542044e896bafd62ac217d9d52dc4666",
+    "build_pt_dataset_v3_inference.py": "de58f801152a6e40558f5c37a781faa4b3db0b9a8c63363c2ccb859073ef5ce6",
+    "add_esm2_features_v3.py": "8d83a8bfd2e3c2c6bcb522a4e0bc4d95c5d57a4a8433f8c54fc4c1efefbb399b",
+    "add_epitope_features_v3.py": "9e39c88fd4491c16f00e0819ad80002068474ba8899a483e88f167a62522d3a5",
+    "audit_graph_dataset_v3_inference.py": "a03619db7470649c8cbf2a760c1cca9cd2e49c74d464ec8e3563f8c107f58f53"
+  }
+}

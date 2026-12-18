@@ -1,0 +1,51 @@
+{
+  "status": "PASS_TEMPLATE_MAPPING",
+  "sample_id": "custom_10op",
+  "selection": "author_explicit_original_template",
+  "source_template_basename": "input.pdb",
+  "source_template_sha256": "d8a0cf91819ce1680a269d2c38ebce64c48983092b532138a6bd335c6130befe",
+  "template_sha256": "d8a0cf91819ce1680a269d2c38ebce64c48983092b532138a6bd335c6130befe",
+  "graph_sha256": "2b15c0bb26199292125550a7804e5cd4cd3eec316a1a9f3891fa4d8f7e688eb4",
+  "heavy_chain": "H",
+  "light_chain": "L",
+  "antigen_chains": [
+    "A",
+    "B"
+  ],
+  "n_design_positions": 55,
+  "conversion": {
+    "source_format": "PDB",
+    "conversion": "none; byte-identical copy"
+  },
+  "design_CA_mapping": {
+    "template": "template.pdb",
+    "ca_mapping_max_dist": 1.1678626995009127e-05,
+    "ca_mapping_mean_dist": 7.91773844955649e-06,
+    "ca_mapping_unmatched": 0,
+    "ca_mapping_duplicate_hits": 0,
+    "coordinate_sources": {
+      "node_pos": {
+        "status": "PASS",
+        "matched_nodes": 478,
+        "expected_nodes": 478,
+        "max_nearest_distance_A": 1.2415216926613497e-05,
+        "mean_nearest_distance_A": 7.442617291759148e-06,
+        "duplicate_hits": 0,
+        "errors_preview": []
+      },
+      "bb_coords": {
+        "status": "PASS",
+        "matched_nodes": 478,
+        "expected_nodes": 478,
+        "max_nearest_distance_A": 1.2415216926613497e-05,
+        "mean_nearest_distance_A": 7.442617291759148e-06,
+        "duplicate_hits": 0,
+        "errors_preview": []
+      }
+    },
+    "template_CA_count": 478,
+    "explicit_residue_key_agreement": 478,
+    "coordinate_source": "node_pos",
+    "matched_graph_nodes": 478
+  }
+}
