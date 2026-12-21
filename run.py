@@ -48,7 +48,7 @@ def main():
         except (OSError,ValueError):return
         if any(q.is_relative_to(x) for x in forbidden):raise PermissionError('Original research path access denied: '+str(q))
     if forbidden:sys.addaudithook(guard)
-    engine=REPO/'scripts/inference/infer_xabgen_v35_mc_protocols.py'
+    engine=REPO/'scripts/inference/generate.py'
     check(engine.is_file(),'Missing frozen inference entry point')
     if a.task=='engine-help':
         sys.argv=[str(engine),'--help'];runpy.run_path(str(engine),run_name='__main__');return

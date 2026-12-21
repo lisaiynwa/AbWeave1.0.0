@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reconstruct a fresh prefix from actual conda package URLs and pip-only versions.
 set -euo pipefail
-P=${1:?Usage: bash install_allatom_replay.sh NEW_PREFIX CONDA_EXPLICIT PACKAGE_JSON}
+P=${1:?Usage: bash install_allatom.sh NEW_PREFIX CONDA_EXPLICIT PACKAGE_JSON}
 C=${2:?conda explicit file required}; J=${3:?conda list --json file required}
 [[ ! -e "$P" ]] || { echo 'Use a fresh prefix'; exit 2; }
 # Only the server owner should use unsanitized internal manifests.

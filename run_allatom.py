@@ -59,7 +59,7 @@ def main():
     out.mkdir(parents=True)
     localmap=out/'template_map_resolved.csv'
     write_rows(localmap,[{'sample_id':s,'pdb_path':str(mapping[s])} for s in sorted({r['sample_id'] for r in candidates})])
-    engine=repo/'scripts/postprocess/allatom_engine_v9_portable.py'
+    engine=repo/'scripts/postprocess/allatom_engine.py'
     result=[]
     for i,(shard,rows) in enumerate(groups.items()):
         part=out/f'shard_{i:05d}';part.mkdir()

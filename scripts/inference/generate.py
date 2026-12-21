@@ -41,11 +41,11 @@ of refinement steps beyond the trained checkpoint without separate validation.
 Typical usage
 -------------
 Candidate generation only:
-  python infer_xabgen_v35_mc_protocols.py --stage sample --protocol fair100 ...
-  python infer_xabgen_v35_mc_protocols.py --stage sample --protocol mc50000_top100 ...
+  python generate.py --stage sample --protocol fair100 ...
+  python generate.py --stage sample --protocol mc50000_top100 ...
 
 Structure generation from an existing selected CSV:
-  python infer_xabgen_v35_mc_protocols.py --stage structure --protocol mc50000_top100 \
+  python generate.py --stage structure --protocol mc50000_top100 \
       --selected_csv <out>/sample_level_designs.csv ...
 """
 
@@ -77,7 +77,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from models.joint_seq_struct_transformer import JointSeqStructTransformerV35
-from utils.structure_inputs_v35 import prepare_graph_inputs
+from utils.structure_inputs import prepare_graph_inputs
 
 
 AA_ALPHABET = list("ACDEFGHIKLMNPQRSTVWY")

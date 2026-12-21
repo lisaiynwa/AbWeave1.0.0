@@ -1,5 +1,0 @@
-experiment status                                                                                                                      detail
-  recipe_0 REVIEW 3 estimates independently bootstrapped; CI differences require historical RNG/seed/weighting/eligible universe verification
-[REVIEW] metrics/reference_edgecases: Reference counts generated; verify actual scorer using --metric-table or boundary_probe.py adapter. Undefined recall/precision are not silently changed to zero.
-[REVIEW] metrics//tmp/tmpl4v0te7x/metric.csv: Defined denominators checked; inspect undefined-denominator rows and production source
-SYNTHETIC TESTS PASS: target weighting, cluster-equal sensitivity, paired bootstrap, metric zero denominator

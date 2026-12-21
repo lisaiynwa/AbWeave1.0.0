@@ -1,7 +1,0 @@
-# Release scope
-
-The prepared-graph inference, custom mmCIF preprocessing (template-derived epitope), and separate CPU full-atom postprocessing have run successfully on the documented environments. The full checkpoint and six ablation checkpoints match their selected source weights. The archived score-table checks passed; the historical Figure 2 sequence cluster-bootstrap estimates matched 70/70 exactly (5000 replicates, seed 2026). This is not a claim that every historical experiment was independently rerun.
-
-The Figure 2 property score and CI replay has remaining historical cohort/recipe questions. Figure 4 B/C target means and frozen statistics are available, but the complete candidate-level Level C scores and paired structures have not been established from the current release inventory. A separate v491 recovery archive may contain additional original evidence; it does not replace the frozen tables. Some historical code and manifests contain original path references; configure local paths before running historical workflows. Exact paired-sequence split checks are not universal antibody/antigen homology independence guarantees.
-
-The archive is a curated existing research release, not a guarantee of all original research files or complete training tensors. No license or DOI is assigned by the packaging script. Review original and third-party rights, private paths and credentials before public upload; do not distribute unauthorized artifacts. The software and archive are packaged locally, not automatically uploaded.

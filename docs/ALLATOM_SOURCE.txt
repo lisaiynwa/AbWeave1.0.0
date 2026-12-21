@@ -1,3 +1,0 @@
-Original historical v9 source SHA256: 1267d973990cea3823b994953dcfa64f2146624d69d401aca353da2cae9895dc
-Release adapter SHA256: 43b8cfe7c8d26bce23a5104af16eeb2be8f3b94bf5ce2f3a71c124601c11c585
-Changes: require explicit sample_id template path; reject order-only mapping, duplicate/non-antibody design mapping, incorrect graph chain identity and incomplete design replacement; check designed residue names in raw/fixed/final PDB; remove historical server paths in docstring. Physics settings unchanged.

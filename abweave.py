@@ -3,7 +3,7 @@
 import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 REPO=Path(__file__).resolve().parent
-BUNDLE=REPO/'scripts/custom_pdb'
+BUNDLE=REPO/'scripts/preprocess'
 
 def need(x,msg):
     if not x: raise RuntimeError(msg)
@@ -32,7 +32,7 @@ def prepare(a,out):
     need(all(re.fullmatch(r'[A-Za-z0-9]',c) for c in chains) and len(set(chains))==len(chains),'Distinct single-character author chain IDs required')
     need(not out.exists(),'New prepare output required');out.mkdir(parents=True)
     dest=out/'input.pdb'
-    spec=importlib.util.spec_from_file_location('template_converter',REPO/'prepare_allatom_example.py');conv=importlib.util.module_from_spec(spec);spec.loader.exec_module(conv)
+    spec=importlib.util.spec_from_file_location('template_converter',REPO/'prepare_template.py');conv=importlib.util.module_from_spec(spec);spec.loader.exec_module(conv)
     if src.suffix.lower() in ('.cif','.mmcif'):
         conversion=conv.convert_mmcif(src,dest,chains)
     else:
@@ -69,7 +69,7 @@ def prepare(a,out):
     env={'TORCH_HOME':str(hub),'OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1'}
     py=exe(a.prep_python or sys.executable)
     M=out/'00_manifest/custom_pdb_manifest.csv';N=out/'01_numbered';G=out/'02_graph';P=out/'03_pt_base';E=out/'04_pt_esm2';F=out/'05_pt_final';M.parent.mkdir()
-    steps=[('prepare_custom_pdb_manifest_v1.py',['--input_csv',cfg,'--out_csv',M]),('build_sabdab2_numbering_and_regions_inference.py',['--input_csv',M,'--out_dir',N,'--scheme','imgt','--split_col','split','--sample_id_col','sample_id','--heavy_seq_col','heavy_seq','--light_seq_col','light_seq','--inference_only','--overwrite']),('build_graph_metadata_precomputed_v3_inference.py',['--input_csv',N/'sabdab_numbered_regions_with_split.csv','--out_dir',G,'--split_col','split','--sample_id_col','sample_id','--spatial_cutoff','10.0','--interface_cutoff','10.0','--min_chain_identity','0.95','--min_annotation_coverage','0.95','--annotation_span_policy','anarci','--min_cdr_full_bb_fraction','1.0','--min_cdr_antigen_contacts','1','--failure_policy','strict','--inference_only','--overwrite']),('build_pt_dataset_v3_inference.py',['--input_jsonl',G/'graph_metadata.jsonl','--out_dir',P,'--inference_only','--overwrite']),('add_esm2_features_v3.py',['--input_dir',P,'--output_dir',E,'--cache_dir',cache,'--model_name','esm2_t33_650M_UR50D','--device',a.esm_device,'--max_tokens_per_batch','4096','--storage_dtype','float16','--overwrite']),('add_epitope_features_v3.py',['--input_dir',E,'--output_dir',F,'--cutoff','5.0','--distance_clip','20.0','--epitope_source','all_antibody','--overwrite']),('audit_graph_dataset_v3_inference.py',['--dataset_root',F,'--graph_jsonl',G/'graph_metadata.jsonl','--require_esm2','--require_epitope','--allowed_sources','custom','--inference_only'])]
+    steps=[('prepare_manifest.py',['--input_csv',cfg,'--out_csv',M]),('number_cdrs.py',['--input_csv',M,'--out_dir',N,'--scheme','imgt','--split_col','split','--sample_id_col','sample_id','--heavy_seq_col','heavy_seq','--light_seq_col','light_seq','--inference_only','--overwrite']),('build_graph.py',['--input_csv',N/'sabdab_numbered_regions_with_split.csv','--out_dir',G,'--split_col','split','--sample_id_col','sample_id','--spatial_cutoff','10.0','--interface_cutoff','10.0','--min_chain_identity','0.95','--min_annotation_coverage','0.95','--annotation_span_policy','anarci','--min_cdr_full_bb_fraction','1.0','--min_cdr_antigen_contacts','1','--failure_policy','strict','--inference_only','--overwrite']),('build_tensors.py',['--input_jsonl',G/'graph_metadata.jsonl','--out_dir',P,'--inference_only','--overwrite']),('add_esm2_features.py',['--input_dir',P,'--output_dir',E,'--cache_dir',cache,'--model_name','esm2_t33_650M_UR50D','--device',a.esm_device,'--max_tokens_per_batch','4096','--storage_dtype','float16','--overwrite']),('add_epitope_features.py',['--input_dir',E,'--output_dir',F,'--cutoff','5.0','--distance_clip','20.0','--epitope_source','all_antibody','--overwrite']),('validate_graph.py',['--dataset_root',F,'--graph_jsonl',G/'graph_metadata.jsonl','--require_esm2','--require_epitope','--allowed_sources','custom','--inference_only'])]
     for name,args in steps:run(py,BUNDLE/name,args,a.deny_root,env)
     pt=F/'test'/f'{sid}.pt';need(pt.is_file() and len(list((F/'test').glob('*.pt')))==1,'Expected exactly one test graph')
     d=torch.load(pt,map_location='cpu',weights_only=False);mask=d['node_mask_design'].bool();roles=d['chain_role_ids'];feat=d['node_epitope_feat'];ep=d['epitope_mask'].bool()
@@ -85,7 +85,7 @@ def prepare(a,out):
         d['epitope_mask']=ep;d['node_epitope_feat']=f;d['node_epitope_feat_masked']=f.clone();d['node_epitope_distance']=dist[:,None];d.setdefault('meta',{}).update(epitope_source='user_explicit_author_residue_list',epitope_input_design_rows_zero=True);torch.save(d,pt)
         # Repeat original audit against the modified graph; no silent fallback to native epitope.
         run(py,BUNDLE/steps[-1][0],steps[-1][1],a.deny_root,env)
-    run(sys.executable,REPO/'prepare_allatom_example.py',['--graph',pt,'--template',dest,'--out',out/'allatom'],a.deny_root)
+    run(sys.executable,REPO/'prepare_template.py',['--graph',pt,'--template',dest,'--out',out/'allatom'],a.deny_root)
     dump(out/'prepare_qc.json',{'status':'PASS_PREPARE_CHECKS','sample_id':sid,'graph_sha256':sha(pt),'source_sha256':sha(src),'conversion':conversion,'author_to_normalized_chain':author_map,'n_nodes':len(mask),'n_design':int(mask.sum()),'n_epitope':int(ep.sum()),'epitope_source':'user_explicit' if a.epitope else 'template_all_antibody_5A','source_scripts':{n:sha(BUNDLE/n) for n,_ in steps}})
     print('[PASS] prepare',pt,flush=True);return F,out/'allatom/template_map.csv'
 
@@ -95,11 +95,11 @@ def main():
         q=sub.add_parser(name);q.add_argument('--pdb',required=True,type=Path);q.add_argument('--sample-id',default='custom01');q.add_argument('--heavy',required=True);q.add_argument('--light',required=True);q.add_argument('--antigen',required=True,help='Comma-separated author chain IDs');q.add_argument('--epitope',type=Path,help='Experimental explicit author chain,resseq,icode CSV; default template contact epitope');q.add_argument('--out',required=True,type=Path);q.add_argument('--prep-python',type=Path);q.add_argument('--esm-cache',required=True,type=Path);q.add_argument('--torch-home',required=True,type=Path);q.add_argument('--esm-device',default='cuda',choices=['cpu','cuda']);q.add_argument('--deny-root',type=Path,action='append',default=[])
         if name=='pipeline':
             q.add_argument('--archive',required=True,type=Path);q.add_argument('--atom-python',required=True,type=Path);q.add_argument('--atom-lib',type=Path);q.add_argument('--device',default='cuda',choices=['cpu','cuda']);q.add_argument('--draws',type=int,default=100);q.add_argument('--mc-passes',type=int,default=20);q.add_argument('--workers',type=int,default=4);q.add_argument('--refine-platform',default='CPU',choices=['CPU','CUDA','Reference']);q.add_argument('--stage1-iters',type=int,default=20);q.add_argument('--stage2-iters',type=int,default=40);q.add_argument('--ph',type=float,default=7.)
-    for name in ('generate','refine','reproduce','audit-dev4'):
+    for name in ('generate','refine'):
         q=sub.add_parser(name,add_help=False);q.add_argument('args',nargs=argparse.REMAINDER)
     # Forward existing interfaces untouched, including --help.
-    if len(sys.argv)>1 and sys.argv[1] in ('generate','refine','reproduce','audit-dev4'):
-        name=sys.argv[1];target={'generate':'run.py','refine':'run_allatom.py','reproduce':'reproduce_results.py','audit-dev4':'audit_dev4.py'}[name];extra=['generate'] if name=='generate' else [];subprocess.run([sys.executable,'-I',str(REPO/target),*extra,*sys.argv[2:]],check=True);return
+    if len(sys.argv)>1 and sys.argv[1] in ('generate','refine'):
+        name=sys.argv[1];target={'generate':'run.py','refine':'run_allatom.py'}[name];extra=['generate'] if name=='generate' else [];subprocess.run([sys.executable,'-I',str(REPO/target),*extra,*sys.argv[2:]],check=True);return
     a=p.parse_args();out=checked(a.out,a.deny_root)
     if a.task=='prepare':prepare(a,out);return
     need(a.draws>=a.mc_passes>0 and a.draws%a.mc_passes==0,'Draw count must be divisible by MC passes');need(not out.exists(),'New pipeline directory required');out.mkdir(parents=True);ds,mp=prepare(a,out/'prepare')

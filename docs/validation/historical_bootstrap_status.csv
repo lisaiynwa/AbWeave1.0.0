@@ -1,9 +1,0 @@
-experiment,status,detail
-B_native,REVIEW,40 estimates independently bootstrapped; CI differences require historical RNG/seed/weighting/eligible universe verification
-B_rawqc,BLOCKED,ValueError('RawQC target_means schema not recognized; use explicit recipe; reported-count check saved')
-A_common944,REVIEW,140 estimates independently bootstrapped; CI differences require historical RNG/seed/weighting/eligible universe verification
-E4,REVIEW,18 estimates independently bootstrapped; CI differences require historical RNG/seed/weighting/eligible universe verification
-E2,REVIEW,18 estimates independently bootstrapped; CI differences require historical RNG/seed/weighting/eligible universe verification
-E3,REVIEW,49 estimates independently bootstrapped; CI differences require historical RNG/seed/weighting/eligible universe verification
-E1_BC,BLOCKED,"KeyError(""['pdb_id'] not in index"")"
-Joint3,BLOCKED,"need frozen target-level table recipe; use result_inventory.csv, never infer cluster from truncated sample ID"

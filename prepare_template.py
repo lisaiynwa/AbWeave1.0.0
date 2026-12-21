@@ -106,7 +106,7 @@ def main():
         template = hits[0]
         selection = 'graph_metadata_exact_path'
     need(template.is_file(), 'Template missing')
-    spec = importlib.util.spec_from_file_location('allatom_engine',repo/'scripts/postprocess/allatom_engine_v9_portable.py')
+    spec = importlib.util.spec_from_file_location('allatom_engine',repo/'scripts/postprocess/allatom_engine.py')
     m = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = m
     spec.loader.exec_module(m)
